@@ -78,7 +78,7 @@
         </p>
 
 
-        <img src = "Img/KillswitchImg/KillswitchV2.jpg">
+        <img src = "./Img/KillswitchImg/KillswitchV2.jpg">
         <p class = "sub"> Breadboard prototype for kill switch V2</p>
 
         <video class = "imgBig" controls>
@@ -127,7 +127,7 @@
     <p class = "sideTxt">
         I discovered that when the killswitch is set to a high rate, it can lead to a unique effect. Although the schematic is almost identical to the killswitch the effect it makes is very different, here I go into depth about how it works.
     </p>
-    <img class = "imgBig" src = "img/KillswitchImg/BoosterSetup.jpg">
+    <img class = "imgBig" src = "./img/KillswitchImg/BoosterSetup.jpg">
     <p class = "sub">Amplifier setup when recorded</p>
     <div class = "organize">
 
@@ -162,13 +162,13 @@
     <p class = "sideTxt">
         The pedal cuts the guitar signal on and off at a fast rate. This chops the signal turning it to a square wave like shape, and unlike the killswitch pedal, where the frequency is low, the higher frequency makes it audible, The <a target = "_blank" href = "https://www.voicescience.org/lexicon/audible-range/"> audible hearing rate is about 20hz to 20khz</a>. so you can think of it as a guitar signal and a square wave combined almost.    </p>
 
-    <img class = "imgBig" src = "img/KillswitchImg/BoosterGraphic.png">
+    <img class = "imgBig" src = "./img/KillswitchImg/BoosterGraphic.png">
     <p class = "sideTxt"> x axis is time, y axis is amplitude</p>
     <p class = "sideTxt">
         There are 2 big issues with this design, one is that there's an annoying noise audible when the guitar isn’t being played. This happens because the pedal is cutting the signal at a specific frequency that is audible to humans, so we can think of the signal as a square wave from the 555 timer, like previously discussed. It’s difficult to fix it because the square wave is responsible for the pedal's effect but also the annoying noise. However it may be possible to reduce it by using <a target = "_blank" href = "https://www.phys.uconn.edu/~gibson/Notes/Section5_2/Sec5_2.htm"> destructive interference</a>, by having a wave 180 degrees out of phase with the “square wave” then it may be possible to reduce the noise. We can use an op-amp inverting feedback configuration to create this phase shift and then connect them to get destructive interference and decrease the noise. However in the <a target = "_blank" href = "https://www.falstad.com/circuit/circuitjs.html?ctz=CQAgjCAMB0l3BWcMBMcUHYMGZIA4UA2ATmIxAUgoqoQFMBaMMAKAEMKAWTkbBFEBkg8+AvOCRMkYePBAMYsyGDx5O2DMU4ySebJxQCqM2SwBOXEdkIhOhKzePwWAd0u9r7lKqjmvPoR5vcSc4V0FhEGCIkX5fNwRuXkJxRJE1XwBzd2wMtNswR18AJVt7DxttG2xPY1taKEaYBBYAeUEM0RA9AS6qSHD86KGUHgG3QN44jE64gYsZ2IFFqNHGkzD2lcMeFbBiI3ivNe21gYB7bpByqk5IYlSoaAhjFkuwARv6h6fZDEIUMRsFoENgPkgYBAoSwgA"> simulation below</a>,  it’s still not perfect even with an ideal op-amp, so I’m not sure how effective it will be in real life. There is a risk that it will still appear at high volume levels.
 
     </p>
-    <img class = "imgBig" src = "Img/KillswitchImg/OpAmpPhase.png">
+    <img class = "imgBig" src = "./Img/KillswitchImg/OpAmpPhase.png">
     <p class = "sideTxt">
         Another issue is that even if the 555 timer isn’t active you can still hear the signal still goes through the phototransistor of the optocoupler and is audible at high volumes. A possible solution is replacing the optocoupler with a non-inverting feedback op-amp and connecting the square wave to the op-amp’s power supply, V+. This should fix the issue because the guitar signal won’t go to the output if the op-amp isn’t powered. However I'm not sure whether switching the supply rail of the op-amp really fast will power the op-amp long enough to let the guitar signal to the output. 
 
