@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<head>
+    <title> Engineering Portfolio - John A Bombardiere</title>
+    <link rel = "stylesheet" href="../styleSheet/top.css" type = "text/css">
+    <link rel = "stylesheet" href="projectStyles.css" type = "text/css">
+</head>
+
+<body>
+    <top-bar></top-bar>
+
+    
+    <div id = "topSpace"></div>
+
+    <div class = "divSpace"></div>
+
+    <div id = "pageHeader">
+        <h2> Automatic Kill Switch Pedal</h2>
+
+        <p>Automatic Kill Switch Circuits - 555 timer, and optocoupler</p>
+
+    </div>
+
+    <div class = "divSpace"></div>
+
+    <div class="mainDiv">
+
+        <p class = "sideTxt">
+            I designed and built this myself for the Mercer County Science and Engineering Fair. What the automatic killswitch does is periodically “turn the guitar signal on and off” (I will explain in more depth later) this gives it a tremolo like effect but it is much harsher as instead of gradually decreasing volume on and off like in a tremolo, this pedal goes from on and off promptly. The first prototype was made using an astable 555 timer and an optocoupler as seen below.
+        </p>
+        <div class = "organize">
+            <img class = "imgSizeSmall" src = "../Images/Circuit.jpg">
+
+            <img class = "imgSizeSmall" src = "../Images/Cirucit2.jpg">
+        </div>
+        <p class = "sub"> These 2 circuits combine to make the killswitch </p>
+
+        <video class = "imgBig" controls>
+            <source src="videos/KillswitchV1Demo.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+        </video>
+
+        <p class = "sub">Demo of the first version (Planet Telex by RadioHead poorly played)</p>
+        <p class = "sideTxt">
+            I wanted to create an automatic killswitch pedal because after seeing live performances that used killswitches, specifically seeing 
+            <a target = "_blank" href = "https://www.youtube.com/watch?v=NzPtr_n-m8A&t=165s">Radiohead’s Paranoid Android live performance</a> I wanted to try using it myself, however killswitches are <a target = "_blank" href = "https://ironageaccessories.com/collections/about-killswitches">permanent modifications</a> on a guitar and can be quite expensive, and to use one you’d have to rapidly press it, so instead I opted to build a guitar pedal that could periodically cut the signal, this solved the two problems: I don’t have to modify the guitar, and I don’t have to rapidly press it.
+        </p>
+
+        <img class = "noBorderRadius" src = "Img/KillswitchImg/killswitchExample.png">
+        <p class = "sub"> Kill Switch Diagram</p>
+
+        <p class = "sideTxt">
+            First I had to figure out how to build it. I knew that I could use an 555 timer in astable mode in order to make a square wave and I could use this in order to trigger a component that would then prevent the guitar signal from reaching the output–into the amplifier– however the hard part was figuring out the component that would do this.
+
+        </p>
+
+        <img src = "img/KillswitchImg/555TimerOut.png">
+        <a class = "source" href = "https://www.build-electronic-circuits.com/555-timer/">555 Timer Tutorial: How It Works and Useful Example Circuits</a>
+
+        <p class = "sideTxt">
+            My <a target="_blank" href = "https://www.falstad.com/s.php?s=nC7h0c">first design</a> included an analog SPDT switch. At the time this seemed like a great idea because the SPDT switch would switch between the output and ground and this would be controlled by the 555 timer. Although this worked in theory it wasn’t easy finding an analog switch because there weren’t a lot of options, especially those that supported reverse voltage for the inputs (AC), and they were quite expensive, so I had to scrap this idea. I had a few <a target="_blank" href = "https://www.falstad.com/s.php?s=onkIl0">other designs</a> although they all had analog switches. 
+        </p>
+
+        <p class = "sideTxt">
+            My <a target = "_blank" href = "https://www.falstad.com/s.php?s=oG1g5s">final design</a> used an Optocoupler in order to short the guitar signal. Optocouplers are chips with a LED and phototransistor inside, by turning on the LED inside, the phototransistor will react to the light and would trigger the “base” of the transistor which would let current go through the emitter and collector pins, so by powering the LED with the 555 timer– remember it’s a square wave so it’s going to be turning on and off periodically – and connecting the emitter to ground, and the collector to the guitar signal I can then periodically short the guitar signal like a killswitch while doing it automatically.
+        </p>
+
+        <img class = "imgSizeVerySmall noBorderRadius" src = "Img/KillswitchImg/Optocoupler.webp">
+        <a class = "source" href = "https://www.electronics-tutorials.ws/blog/optocoupler.html">Optocoupler Tutorial</a>
+
+        <p class = "sideTxt">
+            Even though I achieved creating it the final design was far from perfect, a lot of noise was present and it was difficult to dial in the exact rate that you would want to short the signal.
+        </p>
+
+        <h2> Kill Switch V2</h2>
+
+        <p class = "sideTxt">
+            My main focus was reducing the noise in the circuit, so that it would sound better. This proved more difficult than I realized.
+        </p>
+
+
+        <img src = "Img/KillswitchImg/KillswitchV2.jpg">
+        <p class = "sub"> Breadboard prototype for kill switch V2</p>
+
+        <video class = "imgBig" controls>
+            <source src="videos/killswitchV2Demo.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+        </video>
+        <p class = "sub"> Demo of the second version </p>
+
+        <p class = "sideTxt">
+            After consulting with my electronics teacher I figured out I would need to use Restistor Capacitor (RC) passive filters in order to minimize the noise, <a target="_blank" href = "https://www.electronics-tutorials.ws/filter/filter_2.html">RC passive filters</a> is a circuit that filters out certain frequencies depending how you build it. For example a low pass RC filter allows low frequencies to pass through unchanged but high frequencies would be attenuated (volume would be decreased). A high pass filter does the opposite, low frequencies are attenuated, while high frequencies pass through unchanged. 
+        </p>
+
+        <p class = "sideTxt">
+            The biggest issue is that I could reduce the noise by using a low pass filter for the output. This would reduce the high frequency noise but it would also make the guitar sound muddy because it’s also affecting the guitar signal which results in more bass and much less highs (you would only hear the low frequencies and not any high frequencies). This wasn’t desirable so I scrapped using a lowpass filter on the output. 
+
+        </p>
+
+        <p class = "sideTxt">
+            However I thought that the noise could be caused from the 555 timer because it could have voltage spikes and because it’s connected to the optocoupler it might be causing the random noise. I put the RC low pass filter to “smooth out” the output of the 555 timer to prevent the high voltage spikes although its important to note low pass filters have a frequency cutoff passed this point is where the attenuation occurs the most as frequency also increases (as seen in the bode plot below). In the case of a square wave it can change the shape of the square wave the less the frequency cutoff is, I want to keep the square wave so it still sounds like a killswitch. Using <a target="_blank" href = "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html"> LTSpice</a> (a circuit simulation software) I was able to determine the frequency cutoff to filter out the noise whilst keeping the square wave.
+
+        </p>
+
+        <img class = "noBorderRadius imgBig" src = "Img/KillswitchImg/LtSpice.png">
+        <p class = "sub">Bode Plot of Low Pass Filter in LTSpice</p>
+
+        <img class = "noBorderRadius imbBig" src = "Img/KillswitchImg/GoodPassExample.png">
+        <p class = "sub"> this is right amount of filtering</p>
+
+        <img class = "noBorderRadius imbBig" src = "Img/KillswitchImg/BadPassExample.png">
+        <p class = "sub"> this is too much filtering</p>
+
+        <p class = "sideTxt">
+            Overall I was able to reduce most of the noise, still some noise is still present most likely from using a breadboard but I want to make more revisions before I create a PCB for it, such as adding a tap tempo, and a visual indication to show the rate. 
+
+        </p>
+        <video class = "imgBig" controls>
+            <source src="videos/DemoKS2.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+        </video>
+        <p class = "sub"> Another demo </p>
+
+    <div class = "divSpace"></div>
+
+    <h2> Booster Pedal</h2>
+
+    <p class = "sideTxt">
+        I discovered that when the killswitch is set to a high rate, it can lead to a unique effect. Although the schematic is almost identical to the killswitch the effect it makes is very different, here I go into depth about how it works.
+    </p>
+    <img class = "imgBig" src = "img/KillswitchImg/BoosterSetup.jpg">
+    <p class = "sub">Amplifier setup when recorded</p>
+    <div class = "organize">
+
+        <audio class = "sideTxt" controls>
+            <source src="audio/CleanBoosttDemo.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+        <p class = "sub"> Booster pedal clean </p>
+    </div>
+    <div class = "organize">
+
+        <audio class = "sideTxt" controls>
+            <source src="audio/NoBoostDemo.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+        <p class = "sub"> Distortion, no pedal</p>
+    </div>
+    <div class = "organize">
+
+        <audio class = "sideTxt" controls>
+            <source src="audio/BoostDemo.wav" type="audio/wav">
+            Your browser does not support the audio element.
+        </audio>
+        <p class = "sub"> Distortion, w/ pedal</p>
+    </div>
+
+    <p class = "sideTxt"> The design is very similar to the automatic killswitch I made, however it has another potentiometer connected to the 555 timer to adjust the duty cycle. Adjusting the duty cycle would increase the frequency of the 555 timer’s square wave.</p>
+    <p class = "sideTxt">
+        I first found this effect out by accident, in a circuit with an optocoupler that had 2 guitar jacks one connected to the emitter and the other to the collector. I wanted to see what would happen if I had a voltage level around the forward voltage of the optocoupler’s led. I used an arduino uno and programmed it to supply the led with voltage equal to its forward voltage. You can set a specific voltage of a pin by using analogWrite(pin, num); where num can be a value of 0 (0 volts) to 1023 (max 5 volts). <a target = "_blank" href = "https://makecode.adafruit.com/reference/pins/analog-write"> Learn more here</a>. What I found was that it sounded bitcrushed. I tried it using a DC supply and voltage dividers to achieve the same effect but didn’t get the same sound using DC. After some research I realized that the arduino uno doesn’t have a DAC, which means that the arduino uno can only output either 5 or 0 volts. Instead what the arduino is really doing with analogWrite(); is outputting a square wave with a specific duty cycle and frequency to create an average voltage. <a target = "_blank" href = "https://arduinogetstarted.com/reference/analogwrite"> Learn more here</a>. I realized that the frequency of the square wave was causing that effect, so I then used a 555 timer in order to adjust the frequency and duty cycle similar to the arduino and it worked.
+    </p>
+
+    <p class = "sideTxt">
+        The pedal cuts the guitar signal on and off at a fast rate. This chops the signal turning it to a square wave like shape, and unlike the killswitch pedal, where the frequency is low, the higher frequency makes it audible, The <a target = "_blank" href = "https://www.voicescience.org/lexicon/audible-range/"> audible hearing rate is about 20hz to 20khz</a>. so you can think of it as a guitar signal and a square wave combined almost.    </p>
+
+    <img class = "imgBig" src = "img/KillswitchImg/BoosterGraphic.png">
+    <p class = "sideTxt"> x axis is time, y axis is amplitude</p>
+    <p class = "sideTxt">
+        There are 2 big issues with this design, one is that there's an annoying noise audible when the guitar isn’t being played. This happens because the pedal is cutting the signal at a specific frequency that is audible to humans, so we can think of the signal as a square wave from the 555 timer, like previously discussed. It’s difficult to fix it because the square wave is responsible for the pedal's effect but also the annoying noise. However it may be possible to reduce it by using <a target = "_blank" href = "https://www.phys.uconn.edu/~gibson/Notes/Section5_2/Sec5_2.htm"> destructive interference</a>, by having a wave 180 degrees out of phase with the “square wave” then it may be possible to reduce the noise. We can use an op-amp inverting feedback configuration to create this phase shift and then connect them to get destructive interference and decrease the noise. However in the <a target = "_blank" href = "https://www.falstad.com/circuit/circuitjs.html?ctz=CQAgjCAMB0l3BWcMBMcUHYMGZIA4UA2ATmIxAUgoqoQFMBaMMAKAEMKAWTkbBFEBkg8+AvOCRMkYePBAMYsyGDx5O2DMU4ySebJxQCqM2SwBOXEdkIhOhKzePwWAd0u9r7lKqjmvPoR5vcSc4V0FhEGCIkX5fNwRuXkJxRJE1XwBzd2wMtNswR18AJVt7DxttG2xPY1taKEaYBBYAeUEM0RA9AS6qSHD86KGUHgG3QN44jE64gYsZ2IFFqNHGkzD2lcMeFbBiI3ivNe21gYB7bpByqk5IYlSoaAhjFkuwARv6h6fZDEIUMRsFoENgPkgYBAoSwgA"> simulation below</a>,  it’s still not perfect even with an ideal op-amp, so I’m not sure how effective it will be in real life. There is a risk that it will still appear at high volume levels.
+
+    </p>
+    <img class = "imgBig" src = "Img/KillswitchImg/OpAmpPhase.png">
+    <p class = "sideTxt">
+        Another issue is that even if the 555 timer isn’t active you can still hear the signal still goes through the phototransistor of the optocoupler and is audible at high volumes. A possible solution is replacing the optocoupler with a non-inverting feedback op-amp and connecting the square wave to the op-amp’s power supply, V+. This should fix the issue because the guitar signal won’t go to the output if the op-amp isn’t powered. However I'm not sure whether switching the supply rail of the op-amp really fast will power the op-amp long enough to let the guitar signal to the output. 
+
+    </p>
+
+    <p class = "sideTxt">
+        Also another cool effect using the pedal is that by connecting the 2 audio jacks to the collector side of the optocoupler’s phototransistor and putting a resistor on the emitter it makes a bitcrushed sound. I don’t fully understand why this happens but it’s a cool effect nonetheless.
+
+    </p>
+    </div>
+
+    <script src = "JavaScript/script.js"></script>
+
+</body>
