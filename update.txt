@@ -1,2 +1,0 @@
-version 2
-elaborated on everything, fixed typos, fixed resizing issues on certain devices, and some minor changes
